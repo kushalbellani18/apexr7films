@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ApexR7 Films — Website
 
-## Getting Started
+Next.js site for ApexR7 Films (Mumbai). Dark cinematic design, Hinglish copy.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Almost everything lives in `src/content/site.ts`** — text, links, projects, founders, stats, photos.
+Anything set to `null` or `""` is hidden on the site.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To do this | Change this in `site.ts` |
+|---|---|
+| Turn on WhatsApp enquiries | `site.whatsapp = "919876543210"` (country code, digits only) |
+| Add an email | `site.email = "hello@…"` |
+| Add a new project | Add an entry at the **top** of `projects` (the first one is featured) with its `youtubeId` |
+| Show the release countdown | `upcoming.releaseDate = "2027-03-01T00:00:00+05:30"` |
+| Show the results row | Fill real numbers in `stats` (shown once two or more have values) |
+| Founder photos | Put files in `public/team/`, set `photo: "/team/rahul.jpg"` |
+| Behind-the-scenes photos | Put files in `public/bts/`, set `src: "/bts/set1.jpg"` |
+| Logo | Replace `public/logo.jpg` and `src/app/icon.jpg` |
 
-## Learn More
+The contact form needs no server: it builds the enquiry as a message and opens WhatsApp
+(or email, or an Instagram DM if neither is set).
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/` — layout (fonts, SEO metadata), page, global styles
+- `src/components/sections.tsx` — every section of the page
+- `src/components/client.tsx` — interactive bits (scroll reveal, nav, countdown, video lightbox)
+- `src/components/ContactForm.tsx` — enquiry form
