@@ -24,6 +24,8 @@ const jsonLd = {
   url: site.url,
   logo: `${site.url}/logo.jpg`,
   sameAs: [site.instagram],
+  ...(site.whatsapp && { telephone: `+${site.whatsapp}` }),
+  ...(site.email && { email: site.email }),
   founder: founders.map((f) => ({ "@type": "Person", name: f.name, sameAs: f.instagram })),
   address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" },
 };

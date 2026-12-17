@@ -7,6 +7,8 @@ import { InstagramButton, InstagramIcon, Logo, SectionHead, Wordmark, ytThumb } 
 const featured = projects[0];
 const thumbOf = (p: (typeof projects)[number]) => p.thumbnail ?? (p.youtubeId ? ytThumb(p.youtubeId) : null);
 const firstName = (name: string) => name.split(" ")[0];
+/** "919321307353" -> "+91 93213 07353" */
+const formatPhone = (n: string) => (n.length === 12 && n.startsWith("91") ? `+91 ${n.slice(2, 7)} ${n.slice(7)}` : `+${n}`);
 
 export function Nav() {
   return (
@@ -343,7 +345,7 @@ export function Contact() {
           <p>Apna project batao — hum jaldi reply karenge. Pehli consultation bilkul free.</p>
           <div className="quick">
             {site.whatsapp && (
-              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer"><small>WhatsApp</small>+{site.whatsapp}</a>
+              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer"><small>WhatsApp</small>{formatPhone(site.whatsapp)}</a>
             )}
             {site.email && <a href={`mailto:${site.email}`}><small>Email</small>{site.email}</a>}
             <a href={site.instagram} target="_blank" rel="noopener noreferrer"><small>Instagram</small><InstagramIcon /> {site.instagramHandle}</a>

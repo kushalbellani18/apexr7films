@@ -17,9 +17,9 @@ export const site = {
   showreel: "https://youtu.be/UknFqU1wosc",
 
   /** WhatsApp number with country code, digits only, e.g. "919876543210". Empty = hidden. */
-  whatsapp: "",
+  whatsapp: "919321307353",
   /** Contact email. Empty = hidden. */
-  email: "",
+  email: "apexr7films.com@gmail.com",
 };
 
 export const founders = [
