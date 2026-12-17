@@ -28,8 +28,8 @@ export const founders = [
     role: "Founder",
     handle: "@mr_singhofficial4",
     instagram: "https://www.instagram.com/mr_singhofficial4/",
-    /** Put a photo in /public/team/ and set e.g. "/team/rahul.jpg". null = initials. */
-    photo: null as string | null,
+    /** Put a photo in /public/team/ and set e.g. "/team/rahul.jpg". null = first name. */
+    photo: "/team/rahul.jpg" as string | null,
   },
   {
     name: "Rohit Singh",
