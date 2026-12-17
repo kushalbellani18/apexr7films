@@ -50,7 +50,7 @@ export function ContactForm() {
     <form className="form rv" onSubmit={onSubmit}>
       <div>
         <label htmlFor="name">Aapka Naam</label>
-        <input id="name" name="name" required autoComplete="name" placeholder="Rahul Sharma" />
+        <input id="name" name="name" required autoComplete="name" placeholder="Aapka poora naam" />
       </div>
       <div>
         <label htmlFor="phone">Phone / WhatsApp</label>

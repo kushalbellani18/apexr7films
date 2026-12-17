@@ -222,9 +222,6 @@ function PosterInner() {
     <>
       {img && <div className="img"><Image src={img} alt={`${featured.title} poster`} fill priority sizes="(max-width: 900px) 100vw, 60vw" /></div>}
       <div className="play" />
-      <div className="cap">
-        <div className="eyebrow">{[featured.presenter, featured.type].filter(Boolean).join(" · ")}</div>
-      </div>
     </>
   );
 }

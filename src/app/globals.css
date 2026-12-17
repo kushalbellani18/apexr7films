@@ -180,7 +180,8 @@ section { padding: 120px 0; scroll-margin-top: 60px; }
 .stat b em { font-style: normal; color: var(--red); }
 .stat small { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
 
-.proj-head { display: flex; justify-content: space-between; align-items: end; margin: 80px 0 28px; }
+.proj-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin: 80px 0 28px; }
+.proj-head a { white-space: nowrap; }
 .proj-head h3 { font-family: var(--f-display); font-weight: 400; font-size: 2rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .proj-head a { display: flex; align-items: center; gap: 0.5rem; }
 .proj-head a:hover { color: #fff; }
@@ -251,8 +252,11 @@ section { padding: 120px 0; scroll-margin-top: 60px; }
 .member { display: block; border: 1px solid var(--line); background: var(--bg2); transition: 0.4s; }
 .member:hover { border-color: var(--red); transform: translateY(-6px); }
 .member .pic { position: relative; aspect-ratio: 1 / 1.1; overflow: hidden; background: radial-gradient(60% 60% at 50% 40%, #25252b, #0d0d0f); display: grid; place-items: center; }
-.member .pic img { object-fit: cover; filter: grayscale(1); transition: 0.5s; }
-.member:hover .pic img { filter: grayscale(0); }
+.member .pic img { object-fit: cover; transition: 0.5s; }
+@media (hover: hover) {
+  .member .pic img { filter: grayscale(1); }
+  .member:hover .pic img { filter: grayscale(0); }
+}
 .monogram { font-family: var(--f-display); font-size: clamp(3rem, 6vw, 4.5rem); text-transform: uppercase; letter-spacing: 0.05em; color: #2c2c33; transition: 0.4s; }
 .member:hover .monogram { color: var(--red); }
 .member .info { padding: 22px 24px; }
@@ -350,6 +354,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   .wrap { padding: 0 20px; }
   .nav-right .ig-btn { display: none; }
   .brand span { font-size: 1rem; }
-  .steps, .depts { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 28px; }
+  .depts { grid-template-columns: 1fr 1fr; }
+  .step .n { font-size: 2.8rem; }
   .hero-meta { display: none; }
 }
