@@ -13,12 +13,13 @@ const playfair = Playfair_Display({
 });
 
 const description =
-  "Apex R7 is a Mumbai-based creative production company — films, music videos and visuals, made end-to-end by our own in-house team.";
+  "Apex R7 Films (ApexR7) is a Mumbai-based creative production company — films, music videos and visuals, made end-to-end by our own in-house team.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "ApexR7 Films — Creative Production Company, Mumbai",
+  title: "Apex R7 Films (ApexR7) — Creative Production Company, Mumbai",
   description,
+  alternates: { canonical: "/" },
   keywords: ["ApexR7 Films", "Apex R7", "production company Mumbai", "music video production", "film production Mumbai", "Raanjhana"],
   openGraph: {
     title: "ApexR7 Films — Kahaani aapki, Frame humara.",

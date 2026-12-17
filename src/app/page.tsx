@@ -19,6 +19,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
+  alternateName: ["Apex R7", "ApexR7", "Apex R7 Films", "ApexR7Films"],
+  description: "Creative production company in Mumbai — films, music videos and visuals.",
   url: site.url,
   logo: `${site.url}/logo.jpg`,
   sameAs: [site.instagram],
