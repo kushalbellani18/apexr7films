@@ -97,14 +97,12 @@ export const stats: { value: string | null; suffix: string; label: string }[] = 
   { value: "100", suffix: "%", label: "End-to-end In-house" },
 ];
 
-/** Behind-the-scenes photos: put files in /public/bts/ and list them here. */
-export const bts: { src: string | null; caption: string }[] = [
-  { src: null, caption: "Lighting setup · Raanjhana" },
-  { src: null, caption: "Director's monitor" },
-  { src: null, caption: "Crew" },
-  { src: null, caption: "On location" },
-  { src: null, caption: "Wrap" },
-];
+/**
+ * Behind-the-scenes photos: put files in /public/bts/ and list them here,
+ * e.g. { src: "/bts/lighting.jpg", caption: "Lighting setup · Raanjhana" }.
+ * The section stays hidden until at least one photo is added (5 looks best).
+ */
+export const bts: { src: string | null; caption: string }[] = [];
 
 export const services = [
   {

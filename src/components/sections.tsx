@@ -269,19 +269,21 @@ export function Process() {
   );
 }
 
+/** Only real photos are shown; the whole section stays hidden until at least one is added. */
+const btsPhotos = bts.filter((b): b is { src: string; caption: string } => Boolean(b.src));
+// Section numbers after Behind The Scenes shift down by one while it is hidden.
+const n = (base: number) => String(btsPhotos.length ? base : base - 1).padStart(2, "0");
+
 export function BehindTheScenes() {
+  if (btsPhotos.length === 0) return null;
   return (
     <section style={{ paddingTop: 0 }}>
       <div className="wrap">
         <SectionHead num="05" label="Behind The Scenes" title="Set Ki Kahaani" text="Camera ke peeche ka jaadu — lights, crew aur thoda sa chaos." />
-        <div className="bts-grid">
-          {bts.map((b, i) => (
-            <figure className="bts rv" key={b.caption}>
-              {b.src ? (
-                <Image src={b.src} alt={b.caption} fill sizes={i === 0 ? "50vw" : "25vw"} />
-              ) : (
-                <div className="ph" aria-hidden="true">🎬</div>
-              )}
+        <div className={`bts-grid count-${Math.min(btsPhotos.length, 5)}`}>
+          {btsPhotos.map((b, i) => (
+            <figure className="bts rv" key={b.src}>
+              <Image src={b.src} alt={b.caption} fill sizes={i === 0 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"} />
               <span>{b.caption}</span>
             </figure>
           ))}
@@ -295,7 +297,7 @@ export function Team() {
   return (
     <section id="team" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <SectionHead num="06" label="The Team" title="Kaun Hain Hum" text="Apex R7 koi one-man setup nahi — ek poori production company hai, apni team aur apne vision ke saath." />
+        <SectionHead num={n(6)} label="The Team" title="Kaun Hain Hum" text="Apex R7 koi one-man setup nahi — ek poori production company hai, apni team aur apne vision ke saath." />
         <div className="team-grid">
           {founders.map((f) => (
             <a className="member rv" key={f.name} href={f.instagram} target="_blank" rel="noopener noreferrer" title={`${f.name} on Instagram`}>
@@ -340,7 +342,7 @@ export function Contact() {
     <section id="contact" className="contact">
       <div className="wrap contact-grid">
         <div className="side rv">
-          <div className="eyebrow"><b>07</b> &nbsp;Contact</div>
+          <div className="eyebrow"><b>{n(7)}</b> &nbsp;Contact</div>
           <h2 className="display">Chalo, kuch<br /><span className="serif">epic</span> banate hain.</h2>
           <p>Apna project batao — hum jaldi reply karenge. Pehli consultation bilkul free.</p>
           <div className="quick">

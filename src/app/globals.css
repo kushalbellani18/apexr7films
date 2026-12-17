@@ -229,6 +229,15 @@ section { padding: 120px 0; scroll-margin-top: 60px; }
 .bts-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 14px; }
 .bts { position: relative; overflow: hidden; background: #141417; border: 1px solid var(--line); display: flex; align-items: end; padding: 18px; }
 .bts:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.bts-grid.count-1 { grid-template-columns: 1fr; grid-auto-rows: 480px; }
+.bts-grid.count-1 .bts, .bts-grid.count-2 .bts, .bts-grid.count-3 .bts:not(:first-child) { grid-column: auto; grid-row: auto; }
+.bts-grid.count-2 { grid-template-columns: 1fr 1fr; grid-auto-rows: 420px; }
+.bts-grid.count-2 .bts:first-child { grid-row: auto; grid-column: auto; }
+.bts-grid.count-3 { grid-template-columns: 2fr 1fr; }
+.bts-grid.count-3 .bts:first-child { grid-column: auto; grid-row: span 2; }
+.bts-grid.count-4 { grid-template-columns: 2fr 1fr 1fr; }
+.bts-grid.count-4 .bts:first-child { grid-column: auto; grid-row: span 2; }
+.bts-grid.count-4 .bts:last-child { grid-column: span 2; }
 .bts .ph { position: absolute; inset: 0; background: linear-gradient(160deg, #1c1c22, #0b0b0d); transition: 0.6s; display: grid; place-items: center; color: #2a2a30; font-size: 2.2rem; }
 .bts:nth-child(2) .ph { background: linear-gradient(160deg, #2a0a10, #0b0b0d); }
 .bts:nth-child(4) .ph { background: linear-gradient(160deg, #0b2a30, #0b0b0d); }
