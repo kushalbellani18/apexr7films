@@ -30,7 +30,7 @@ export const founders = [
     instagram: "https://www.instagram.com/mr_singhofficial4/",
     imdb: "https://www.imdb.com/name/nm18705135/" as string | null,
     /** Put a photo in /public/team/ and set e.g. "/team/rahul.jpg". null = first name. */
-    photo: "/team/rahul.jpg" as string | null,
+    photo: "/team/rahul-singh.jpg" as string | null,
   },
   {
     name: "Rohit Singh",
@@ -38,7 +38,7 @@ export const founders = [
     handle: "@rohit_offical_1",
     instagram: "https://www.instagram.com/rohit_offical_1/",
     imdb: null as string | null,
-    photo: "/team/rohit.jpg" as string | null,
+    photo: "/team/rohit-singh.jpg" as string | null,
   },
 ];
 
