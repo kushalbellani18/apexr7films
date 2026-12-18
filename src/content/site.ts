@@ -38,7 +38,7 @@ export const founders = [
     handle: "@rohit_offical_1",
     instagram: "https://www.instagram.com/rohit_offical_1/",
     imdb: null as string | null,
-    photo: null as string | null,
+    photo: "/team/rohit.jpg" as string | null,
   },
 ];
 
