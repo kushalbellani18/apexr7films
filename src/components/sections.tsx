@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { about, bts, departments, founders, process, projects, services, site, stats, upcoming } from "@/content/site";
+import { about, awards, bts, departments, founders, process, projects, services, site, stats, upcoming } from "@/content/site";
 import { ContactForm } from "./ContactForm";
-import { Countdown, NavShell, VideoTrigger } from "./client";
+import { Countdown, InViewVideo, NavShell, VideoTrigger } from "./client";
 import { InstagramButton, InstagramIcon, Logo, SectionHead, Wordmark, ytThumb } from "./ui";
 
 const featured = projects[0];
@@ -115,8 +115,12 @@ export function Upcoming() {
       <div className="wrap">
         <div className="up-card rv">
           <div className="up-visual">
+            {upcoming.video ? (
+              <InViewVideo className="up-video" src={upcoming.video} poster={upcoming.poster} label="Apex R7 logo animation" />
+            ) : (
+              <Logo size={240} />
+            )}
             <div className="stamp">Coming Soon</div>
-            <Logo size={240} />
           </div>
           <div className="up-body">
             <div className="eyebrow"><b>Next Release</b> · {upcoming.kind}</div>
@@ -267,7 +271,7 @@ export function Process() {
 }
 
 /** Only real photos are shown; the whole section stays hidden until at least one is added. */
-const btsPhotos = bts.filter((b): b is { src: string; caption: string } => Boolean(b.src));
+const btsPhotos = bts.filter((b): b is { src: string; caption: string; video?: string } => Boolean(b.src));
 // Section numbers after Behind The Scenes shift down by one while it is hidden.
 const n = (base: number) => String(btsPhotos.length ? base : base - 1).padStart(2, "0");
 
@@ -277,10 +281,14 @@ export function BehindTheScenes() {
     <section style={{ paddingTop: 0 }}>
       <div className="wrap">
         <SectionHead num="05" label="Behind The Scenes" title="Set Ki Kahaani" text="Camera ke peeche ka jaadu — lights, crew aur thoda sa chaos." />
-        <div className={`bts-grid count-${Math.min(btsPhotos.length, 5)}`}>
+        <div className={`bts-grid ${btsPhotos.some((b) => b.video) ? "reel" : `count-${Math.min(btsPhotos.length, 5)}`}`}>
           {btsPhotos.map((b, i) => (
-            <figure className="bts rv" key={b.src}>
-              <Image src={b.src} alt={b.caption} fill sizes={i === 0 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"} />
+            <figure className={`bts rv${b.video ? " is-video" : ""}`} key={b.src}>
+              {b.video ? (
+                <InViewVideo src={b.video} poster={b.src} label={b.caption} />
+              ) : (
+                <Image src={b.src} alt={b.caption} fill sizes={i === 0 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"} />
+              )}
               <span>{b.caption}</span>
             </figure>
           ))}
@@ -314,6 +322,8 @@ export function Team() {
           </div>
         </div>
 
+        {awards && <Awards />}
+
         <div className="crew rv">
           <div className="crew-top">
             <h3>Our Crew, <span className="red">One Vision</span></h3>
@@ -331,6 +341,34 @@ export function Team() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Awards() {
+  if (!awards) return null;
+  return (
+    <div className="awards rv">
+      <div className="awards-pic">
+        <Image src={awards.photo} alt={`${awards.person} with an international film festival award`} fill sizes="(max-width: 900px) 100vw, 40vw" />
+      </div>
+      <div className="awards-body">
+        <div className="eyebrow"><b>Awards</b> &nbsp;&amp; Recognition</div>
+        <div className="awards-count">
+          <b>{awards.count}</b>
+          <small>{awards.countLabel}</small>
+        </div>
+        <h3>{awards.title}</h3>
+        <p>{awards.text}</p>
+        <div className="tags">
+          {awards.countries.map((c) => <span className="tag" key={c}>{c}</span>)}
+        </div>
+        <dl>
+          <dt>Roles</dt><dd>{awards.roles}</dd>
+          <dt>Known for</dt><dd>{awards.knownFor.join(" · ")}</dd>
+        </dl>
+        <a href={awards.imdb} target="_blank" rel="noopener noreferrer" className="btn">IMDb Profile Dekho ↗</a>
+      </div>
+    </div>
   );
 }
 

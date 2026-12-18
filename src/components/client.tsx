@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 /** Fades in every `.rv` element as it scrolls into view. */
@@ -92,5 +92,29 @@ export function VideoTrigger({ youtubeId, title, className, children }: { youtub
           document.body,
         )}
     </>
+  );
+}
+
+/**
+ * Muted, looping clip that only downloads and plays while on screen.
+ * Shows the poster image instead when the visitor prefers reduced motion.
+ */
+export function InViewVideo({ src, poster, className, label }: { src: string; poster: string; className?: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />
   );
 }

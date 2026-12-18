@@ -28,6 +28,7 @@ export const founders = [
     role: "Founder",
     handle: "@mr_singhofficial4",
     instagram: "https://www.instagram.com/mr_singhofficial4/",
+    imdb: "https://www.imdb.com/name/nm18705135/" as string | null,
     /** Put a photo in /public/team/ and set e.g. "/team/rahul.jpg". null = first name. */
     photo: "/team/rahul.jpg" as string | null,
   },
@@ -36,6 +37,7 @@ export const founders = [
     role: "Founder",
     handle: "@rohit_offical_1",
     instagram: "https://www.instagram.com/rohit_offical_1/",
+    imdb: null as string | null,
     photo: null as string | null,
   },
 ];
@@ -51,6 +53,34 @@ export const upcoming = {
   /** e.g. "2027-03-01T00:00:00+05:30". null = no countdown, shows "date jaldi announce hogi". */
   releaseDate: null as string | null,
   kind: "Feature / Short Film",
+  /** Looping video shown in the Coming Soon panel (muted). null = static logo. */
+  video: "/media/logo-intro.mp4" as string | null,
+  poster: "/media/logo-intro.jpg",
+};
+
+/** Founder awards block (shown in the Team section). Set to null to hide. */
+export const awards: {
+  person: string;
+  photo: string;
+  count: string;
+  countLabel: string;
+  title: string;
+  text: string;
+  countries: string[];
+  roles: string;
+  knownFor: string[];
+  imdb: string;
+} | null = {
+  person: "Rahul Singh",
+  photo: "/team/rahul-award.jpg",
+  count: "20+",
+  countLabel: "International awards",
+  title: "Award-winning actor — Grahan: The Eclipse",
+  text: "Our founder Rahul Singh has won 20+ awards at international film festivals for his performance in the internationally acclaimed short film Grahan: The Eclipse.",
+  countries: ["Japan", "Italy", "USA", "Canada", "Thailand", "Russia"],
+  roles: "Actor · Second Unit Director · Assistant Director",
+  knownFor: ["Picnic", "Pizza Boy", "Fade"],
+  imdb: "https://www.imdb.com/name/nm18705135/",
 };
 
 export type Project = {
@@ -98,11 +128,16 @@ export const stats: { value: string | null; suffix: string; label: string }[] = 
 ];
 
 /**
- * Behind-the-scenes photos: put files in /public/bts/ and list them here,
- * e.g. { src: "/bts/lighting.jpg", caption: "Lighting setup · Raanjhana" }.
- * The section stays hidden until at least one photo is added (5 looks best).
+ * Behind-the-scenes photos and short clips. Put files in /public/bts/.
+ * `src` is the image (for a clip, its still frame); add `video` for a short muted clip.
+ * The section stays hidden while this list is empty.
  */
-export const bts: { src: string | null; caption: string }[] = [];
+export const bts: { src: string | null; caption: string; video?: string }[] = [
+  { src: "/bts/crew.jpg", caption: "The Apex R7 crew" },
+  { src: "/bts/clip1.jpg", video: "/bts/clip1.mp4", caption: "On set · Raanjhana" },
+  { src: "/bts/clip2.jpg", video: "/bts/clip2.mp4", caption: "Lighting setup" },
+  { src: "/bts/clip3.jpg", video: "/bts/clip3.mp4", caption: "Camera rolling" },
+];
 
 export const services = [
   {
